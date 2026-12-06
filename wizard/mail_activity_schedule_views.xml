@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="mail_activity_schedule_view_form" model="ir.ui.view">
+        <field name="name">mail.activity.schedule.inherit.calendar</field>
+        <field name="model">mail.activity.schedule</field>
+        <field name="inherit_id" ref="mail.mail_activity_schedule_view_form" />
+        <!-- To make sure calendar.mail_activity_schedule_view_form, which contains the invisible attributes, is loaded first -->
+        <field name="priority" eval="999" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('o_outlined')][.//field[@name='date_deadline']]"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="activity_category == 'resource_booking'"
+                    separator="or"
+                />
+            </xpath>
+            <xpath
+                expr="//div[hasclass('o_outlined')][.//field[@name='activity_user_id']]"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="activity_category == 'resource_booking'"
+                    separator="or"
+                />
+            </xpath>
+            <xpath
+                expr="//button[@name='action_schedule_activities']"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="activity_category == 'resource_booking' or id"
+                    separator="or"
+                />
+            </xpath>
+            <xpath
+                expr="//div[hasclass('o_outlined')][.//field[@name='note']]"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                    add="activity_category == 'resource_booking'"
+                    separator="or"
+                />
+            </xpath>
+            <xpath
+                expr="//button[@name='action_schedule_activities']"
+                position="before"
+            >
+                <button
+                    string="Open Resource Booking"
+                    invisible="activity_category != 'resource_booking'"
+                    name="action_open_resource_booking"
+                    type="object"
+                    class="btn-primary"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
