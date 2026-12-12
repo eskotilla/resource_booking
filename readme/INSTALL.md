@@ -2,6 +2,8 @@ To install this module, you need to install these dependencies:
 
 1.  [freezegun](https://github.com/spulec/freezegun)
 2.  [web_calendar_slot_duration](https://odoo-community.org/shop/product/calendar-slot-duration-6202)
+    (or its 20.0 port at
+    [eskotilla/web_calendar_slot_duration](https://github.com/eskotilla/web_calendar_slot_duration))
 
 When someone is a manager, he will have access to *Resource Bookings \>
 Configuration*, where he will be able to configure resources, leaves and
